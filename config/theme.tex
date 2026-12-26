@@ -1,0 +1,49 @@
+% ============================================================================
+% config/theme.tex — Giao diện Beamer kế thừa từ main.tex gốc
+% ============================================================================
+
+% --- Bảng màu ---
+\definecolor{ink}{HTML}{1B2A4A}      % Xanh đậm chủ đạo (header, nền trang bìa/kết)
+\definecolor{accent}{HTML}{3A7CA5}   % Xanh lam nhấn chính (block, bullet cấp 1)
+\definecolor{accent2}{HTML}{E9A44C}  % Vàng cam nhấn phụ (đường gạch chân, bullet cấp 2)
+\definecolor{light}{HTML}{EEF3F8}    % Nền sáng cho block
+\definecolor{mist}{HTML}{5A6577}     % Xám xanh cho chữ phụ / footline
+
+% --- Màu thành phần Beamer ---
+\usecolortheme{default}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=white,bg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent2!85!black}
+
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{bg=light,fg=ink}
+
+\setbeamercolor{block title example}{fg=white,bg=ink}
+\setbeamercolor{block body example}{bg=light,fg=ink}
+
+\setbeamercolor{block title alerted}{fg=ink,bg=accent2}
+\setbeamercolor{block body alerted}{bg=accent2!15,fg=ink}
+
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accent2}
+
+% --- Kiểu chữ & bố cục khung slide ---
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=0.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+  \end{beamercolorbox}%
+  {\color{accent2}\rule{\paperwidth}{2pt}}}
+
+\setbeamertemplate{itemize item}{\small\raise0.5pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
+
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1ex,leftskip=0.5cm,rightskip=0.5cm]{}%
+    \color{mist}\tiny \lecturefootleft
+    \hfill \color{mist}\tiny \lecturefootcenter
+    \hfill \color{mist}\tiny \insertframenumber/\inserttotalframenumber%
+  \end{beamercolorbox}}}

@@ -1,0 +1,27 @@
+% !TEX program = xelatex
+% ============================================================================
+% main.tex — File biên dịch chính cho bài giảng Logic II (XeLaTeX + Tiếng Việt)
+% ============================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% --- Cấu hình hệ thống, giao diện, macro và thông tin bài giảng ---
+\input{config/packages}
+\input{config/theme}
+\input{config/macros}
+\input{config/metadata}
+
+\begin{document}
+
+% --- Trang bìa & Mục lục ---
+\input{sections/00_frontmatter}
+
+% --- Nội dung 4 phần (có thể comment tạm các phần khác khi soạn riêng lẻ) ---
+\input{sections/01_review}
+\input{sections/02_prop_modus_ponens}
+\input{sections/03_prop_resolution}
+\input{sections/04_first_order_logic}
+
+% --- Slide kết thúc ---
+\input{sections/99_closing}
+
+\end{document}

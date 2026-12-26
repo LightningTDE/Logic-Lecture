@@ -1,0 +1,37 @@
+name: Build Logic II Slides (PDF)
+
+on:
+  push:
+    paths:
+      - 'main.tex'
+      - 'config/**'
+      - 'sections/**'
+      - 'figures/**'
+      - '.github/workflows/build-pdf.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build_pdf:
+    name: Compile main.tex with XeLaTeX
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX (XeLaTeX)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: true
+          args: -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Upload compiled PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: logic2-slides-pdf
+          path: main.pdf
+          retention-days: 30
+          if-no-files-found: error

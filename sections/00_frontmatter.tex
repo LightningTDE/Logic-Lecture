@@ -1,0 +1,36 @@
+% ============================================================================
+% sections/00_frontmatter.tex — Slide bìa & Mục lục bài giảng
+% ============================================================================
+
+% ---- Slide bìa (Title slide) ----
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ink] (current page.north west) rectangle ([yshift=-2.2cm]current page.north east);
+    \fill[accent2] ([yshift=-2.2cm]current page.north west)
+          rectangle ([yshift=-2.32cm]current page.north east);
+  \end{tikzpicture}
+  \vspace{1.4cm}
+  {\color{ink}\Large\bfseries \inserttitle}\\[4pt]
+  {\color{accent}\normalsize \insertsubtitle}\\[16pt]
+  {\bfseries \insertauthor}\\[2pt]
+  {\color{mist}\small \insertinstitute}\\[10pt]
+  {\color{mist}\small \insertdate}\\[8pt]
+  {\color{mist}\footnotesize \lectureextra}
+\end{frame}}
+
+% ---- Slide mục lục (Outline) ----
+\begin{frame}{Nội dung bài giảng}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \begin{enumerate}
+        \item Review (Ôn tập)
+        \item Propositional Modus Ponens
+      \end{enumerate}
+    \column{0.5\textwidth}
+      \begin{enumerate}\setcounter{enumi}{2}
+        \item Propositional Resolution
+        \item First-order Logic
+      \end{enumerate}
+  \end{columns}
+\end{frame}

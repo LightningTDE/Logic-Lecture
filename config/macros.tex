@@ -1,0 +1,29 @@
+% ============================================================================
+% config/macros.tex — Macro dùng chung cho bài giảng Logic II
+% ============================================================================
+
+% --- Slide chuyển phần (Section Divider) ---
+% Cách dùng: \sectionslide{Phần 1}{Review}
+\newcommand{\sectionslide}[2]{%
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ink] (current page.center) ++(-\paperwidth/2,-1.4cm)
+      rectangle ++(\paperwidth,2.8cm);
+  \end{tikzpicture}
+  \vfill
+  \centering{\color{accent2}\large #1}\\[6pt]
+  {\color{white}\Huge\bfseries #2}
+  \vfill
+\end{frame}}}
+
+% --- Luật suy diễn dạng phân số ngang ---
+% Cách dùng (trong môi trường toán): \infrule{p_1, \dots, p_k,\; (p_1 \land \dots \land p_k) \to q}{q}
+\newcommand{\infrule}[2]{\dfrac{#1}{#2}}
+
+% --- Ký hiệu Logic viết tắt (tùy chọn cho người soạn) ---
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\Models}[1]{\mathcal{M}(#1)}
+\newcommand{\entails}{\models}
+\newcommand{\derives}{\vdash}
+\newcommand{\nderives}{\nvdash}

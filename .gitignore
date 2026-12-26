@@ -1,0 +1,18 @@
+# File tạm sinh ra khi biên dịch LaTeX / Beamer
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# File PDF đầu ra (tự động build qua GitHub Actions hoặc cục bộ)
+main.pdf
+.idea/

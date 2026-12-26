@@ -1,0 +1,45 @@
+% ============================================================================
+% config/packages.tex — Gói thư viện & cấu hình tiếng Việt cho XeLaTeX
+% ============================================================================
+
+% --- Font chữ hỗ trợ đầy đủ tiếng Việt (XeLaTeX) ---
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Sans}{%
+  \setsansfont{Noto Sans}%
+  \setmainfont{Noto Sans}%
+}{%
+  \IfFontExistsTF{Segoe UI}{%
+    \setsansfont{Segoe UI}%
+    \setmainfont{Segoe UI}%
+  }{%
+    \IfFontExistsTF{Arial}{%
+      \setsansfont{Arial}%
+      \setmainfont{Arial}%
+    }{%
+      \setsansfont{DejaVu Sans}%
+      \setmainfont{DejaVu Sans}%
+    }%
+  }%
+}
+% Gợi ý: Nếu muốn dùng font khác (VD: Be Vietnam Pro, Inter, Roboto),
+% bỏ comment dòng dưới và thay tên font đã cài trên máy / Overleaf:
+% \setsansfont{Be Vietnam Pro}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- Ngôn ngữ tiếng Việt (tương thích native với XeLaTeX) ---
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+% --- Toán học & Ký hiệu Logic ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Bảng biểu & Hình ảnh ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% --- Vẽ sơ đồ, cây suy diễn, đồ thị mô hình ---
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}

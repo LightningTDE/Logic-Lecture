@@ -1,0 +1,94 @@
+% ============================================================================
+% components/layout_examples.tex — Thư viện mẫu bố cục kế thừa từ main.tex gốc
+% LƯU Ý: File này KHÔNG được \input vào main.tex; chỉ dùng để copy-paste nhanh.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% MẪU 1: Hai cột (Nội dung danh sách bên trái + Block nhấn mạnh bên phải)
+% ----------------------------------------------------------------------------
+\begin{frame}{[Mẫu 1: Hai cột + Block]}
+  \begin{columns}[T]
+    \column{0.58\textwidth}
+      [Đoạn dẫn nhập ngắn có thể dùng \alert{nhấn mạnh} hoặc \textbf{in đậm}.]
+      \begin{itemize}
+        \item [Ý chính 1]
+        \item [Ý chính 2]
+        \item [Ý chính 3]
+      \end{itemize}
+    \column{0.42\textwidth}
+      \begin{block}{[Tiêu đề hộp ghi chú]}
+        [Nội dung tóm tắt / định nghĩa / điểm nhấn.]
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% MẪU 2: Ba cột thẻ (3 Cards song song)
+% ----------------------------------------------------------------------------
+\begin{frame}{[Mẫu 2: Ba cột thẻ]}
+  \begin{columns}[T]
+    \column{0.33\textwidth}
+      \begin{block}{1. [Mục A]}
+        [Mô tả ngắn mục A.]
+      \end{block}
+    \column{0.33\textwidth}
+      \begin{block}{2. [Mục B]}
+        [Mô tả ngắn mục B.]
+      \end{block}
+    \column{0.33\textwidth}
+      \begin{block}{3. [Mục C]}
+        [Mô tả ngắn mục C.]
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% MẪU 3: Công thức / Luật suy diễn + Sơ đồ TikZ
+% ----------------------------------------------------------------------------
+\begin{frame}{[Mẫu 3: Công thức \& Sơ đồ TikZ]}
+  [Mô tả ngắn trước công thức hoặc luật suy diễn:]
+  \[
+    \infrule{[\text{Tiền đề}]}{[\text{Kết luận}]}
+  \]
+  \vspace{4pt}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=8mm,
+    every node/.style={font=\footnotesize},
+    b/.style={draw=accent,fill=light,rounded corners=2pt,
+              minimum height=8mm,minimum width=22mm,align=center}
+  ]
+    \node[b](n1){[Bước 1]};
+    \node[b,right=of n1](n2){[Bước 2]};
+    \node[b,right=of n2,fill=accent2!25](n3){[Kết quả]};
+    \foreach \a/\bnode in {n1/n2,n2/n3}{\draw[-{Stealth},accent,thick](\a)--(\bnode);}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% MẪU 4: Bảng so sánh + Khối nhận xét (Takeaways)
+% ----------------------------------------------------------------------------
+\begin{frame}{[Mẫu 4: Bảng so sánh + Nhận xét]}
+  \begin{columns}[T]
+    \column{0.56\textwidth}
+      \begin{table}
+        \footnotesize
+        \begin{tabular}{@{}lcc@{}}
+          \toprule
+          \textbf{[Cột 1]} & \textbf{[Cột 2]} & \textbf{[Cột 3]}\\
+          \midrule
+          [Dòng 1] & [--] & [--]\\
+          [Dòng 2] & [--] & [--]\\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \column{0.44\textwidth}
+      \begin{exampleblock}{[Nhận xét chính]}
+        \begin{itemize}\footnotesize
+          \item [Nhận xét 1]
+          \item [Nhận xét 2]
+        \end{itemize}
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
