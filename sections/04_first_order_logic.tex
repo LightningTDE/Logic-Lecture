@@ -1,12 +1,491 @@
 % ============================================================================
 % sections/04_first_order_logic.tex — Phần 4: First-order Logic
+% Thiết kế theo plan BaiHoc/04_first_order_logic.md (12 frames: 00 + 01..11)
 % Tài liệu tham chiếu: references/logic2.pdf (trang 57--86)
-% Người phụ trách: [Điền tên]
 % ============================================================================
 
+\definecolor{folconst}{HTML}{2A8559}
+\definecolor{folpred}{HTML}{C84333}
+\definecolor{folerrbg}{HTML}{FDECE9}
+
+% ---- Slide 00: Chuyển phần ----
 \sectionslide{Phần 4}{First-order Logic}
 
-\begin{frame}{[Tiêu đề slide — Phần 4]}
-  % TODO: Người phụ trách điền nội dung và thiết kế bố cục tại đây.
-  % Tham khảo các mẫu bố cục trong components/layout_examples.tex
+% ============================================================================
+% NHÓM A — GIỚI HẠN CỦA LOGIC MỆNH ĐỀ & ĐỘNG LỰC CHO FOL
+% ============================================================================
+
+% ---- Slide 01: Giới hạn của Logic mệnh đề ----
+\begin{frame}[t]{Giới hạn của Logic mệnh đề}
+  \vspace{0pt}
+  \begin{block}{1. Câu đơn lẻ \& Quy tắc tổng quát hữu hạn (cồng kềnh)}
+    \footnotesize
+    \begin{itemize}
+      \item \textit{Alice và Bob đều biết số học}:
+        $\;\sym{AliceKnowsArithmetic} \land \sym{BobKnowsArithmetic}$
+      \item \textit{Mọi sinh viên đều biết số học}:
+        $\;\sym{AliceIsStudent}\to\sym{AliceKnowsArithmetic},\;\;
+           \sym{BobIsStudent}\to\sym{BobKnowsArithmetic},\;\dots$
+    \end{itemize}
+  \end{block}
+  \vspace{1pt}
+  \uncover<2->{%
+    \begin{alertblock}{2. Khẳng định trên miền vô hạn (bất khả thi!)}
+      \footnotesize
+      \textit{Mọi số chẵn lớn hơn $2$ đều là tổng của $2$ số nguyên tố} \;(Goldbach):
+      \quad $\hl{\mathbf{???}}$
+    \end{alertblock}%
+  }
+  \vspace{1pt}
+  \uncover<3->{%
+    \begin{exampleblock}{Liên hệ Griductive (cuối Phần 3)}
+      \footnotesize
+      Chỉ 1 câu \textit{``Cột C có tối đa 1 tội phạm''}: lưới $3\times 3$ cần \textbf{3} clauses $\;\longrightarrow\;$ lưới $10\times 10$ cần \textbf{45} clauses $\bigl(\tbinom{10}{2}\bigr)$.
+    \end{exampleblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 02: Hai mảnh ghép của First-order Logic ----
+\begin{frame}{Hai mảnh ghép của First-order Logic}
+  \begin{columns}[T]
+    \column{0.63\textwidth}
+      \begin{block}{1. Đối tượng (Objects) \& Vị từ (Predicates)}
+        \footnotesize
+        Bóc tách cấu trúc bên trong mệnh đề nguyên tử:
+        \begin{itemize}
+          \item $\sym{AliceKnowsArithmetic} \;\longrightarrow\; \hl{\sym{Knows}}(\sym{alice},\,\sym{arithmetic})$
+          \item $C_{C2} \;\longrightarrow\; \hl{\sym{Criminal}}(\sym{franz})$
+        \end{itemize}
+      \end{block}
+      \vspace{6pt}
+      \uncover<2->{%
+        \begin{exampleblock}{2. Lượng từ (Quantifiers) \& Biến (Variables)}
+          \footnotesize
+          Dùng biến $x$ cùng $\hl{\forall},\,\hl{\exists}$ để gói hàng nghìn hay \textbf{vô hạn} sự kiện vào \textbf{1 công thức duy nhất}.
+        \end{exampleblock}%
+      }
+    \column{0.33\textwidth}
+      \uncover<3->{%
+        \vspace{2pt}
+        \begin{center}
+          \begin{tikzpicture}[
+            every node/.style={font=\footnotesize},
+            pillar/.style={draw=accent, fill=light, rounded corners=3pt,
+                           minimum width=3.85cm, minimum height=1.18cm, align=center}
+          ]
+            \useasboundingbox (-2.05, -3.5) rectangle (2.05, 0.85);
+            \node[pillar] (syn) at (0, 0)
+              {\textbf{1. Cú pháp (Syntax)}\\Terms, Formulas, $\forall, \exists$};
+            \node[pillar, fill=accent2!20, draw=accent2!85!black] (sem) at (0, -1.55)
+              {\textbf{2. Ngữ nghĩa (Semantics)}\\Mô hình đồ thị $w$};
+            \node[pillar] (inf) at (0, -3.10)
+              {\textbf{3. Suy diễn (Inference)}\\Propositionalization};
+            \draw[-{Stealth}, accent, thick] (syn) -- (sem);
+            \draw[-{Stealth}, accent, thick] (sem) -- (inf);
+          \end{tikzpicture}
+        \end{center}%
+      }
+  \end{columns}
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ============================================================================
+% NHÓM B — CÚ PHÁP FIRST-ORDER LOGIC: TERMS & FORMULAS
+% ============================================================================
+
+% ---- Slide 03: First-order Logic — Ví dụ mở đầu ----
+\begin{frame}[t]{First-order Logic: Ví dụ mở đầu}
+  \vspace{4pt}
+  \begin{block}{Alice và Bob đều biết số học}
+    \centering\normalsize\vspace{2pt}
+    $\sym{Knows}(\sym{alice},\,\sym{arithmetic}) \;\land\; \sym{Knows}(\sym{bob},\,\sym{arithmetic})$
+    \vspace{2pt}
+  \end{block}
+  \vspace{4pt}
+  \uncover<2->{%
+    \begin{block}{Mọi sinh viên đều biết số học}
+      \centering\normalsize\vspace{2pt}
+      $\hl{\forall x}\;\; \sym{Student}(x) \to \sym{Knows}(x,\,\sym{arithmetic})$
+      \vspace{2pt}
+    \end{block}%
+  }
+  \vspace{4pt}
+  \uncover<3->{%
+    \begin{exampleblock}{Griductive — Lời Gus (A3): ``Mọi hàng xóm tôi đều vô tội''}
+      \centering\normalsize\vspace{2pt}
+      $\hl{\forall x}\;\; \sym{Neighbors}(x,\,\sym{gus}) \to \neg\sym{Criminal}(x)$
+      \vspace{2pt}
+    \end{exampleblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 04: Giải phẫu cú pháp — Terms và Formulas ----
+\begin{frame}{Cú pháp: Terms và Formulas}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \begin{block}{Terms (chỉ đối tượng)}
+        \begin{itemize}\footnotesize
+          \item \textbf{Hằng số} (\textit{Constant}):\\
+            $\sym{alice},\;\sym{arithmetic},\;\sym{domicsee}$
+          \item \textbf{Biến} (\textit{Variable}):\\
+            $x,\; y,\; z$
+          \item \textbf{Hàm} (\textit{Function of terms}):\\
+            $\sym{Sum}(3,\,x),\;\sym{RowOf}(\sym{franz})$
+        \end{itemize}
+      \end{block}
+    \column{0.50\textwidth}
+      \uncover<2->{%
+        \begin{exampleblock}{Formulas (chỉ chân trị Đúng/Sai)}
+          \begin{itemize}\footnotesize
+            \item \textbf{Công thức nguyên tử} (\textit{Atom}):\\
+              $\sym{Knows}(x,\,\sym{arithmetic}),\;\sym{Criminal}(\sym{franz})$
+            \item \textbf{Phép nối logic} (\textit{Connectives}):\\
+              $\sym{Student}(x) \to \sym{Knows}(x,\,\sym{arithmetic})$
+            \item \textbf{Lượng từ} (\textit{Quantifiers}):\\
+              $\forall x\;\sym{Student}(x) \to \sym{Knows}(x,\,\sym{arithmetic})$
+          \end{itemize}
+        \end{exampleblock}%
+      }
+  \end{columns}
+  \vspace{6pt}
+  \uncover<3->{%
+    \begin{alertblock}{Lưu ý phân biệt: Function vs. Predicate}
+      \centering\footnotesize
+      \textbf{Function} $\bigl(\sym{Sum}(3, x)\bigr) \to$ \hl{đối tượng} (\textit{Term})
+      \quad\textbar\quad
+      \textbf{Predicate} $\bigl(\sym{Prime}(x)\bigr) \to$ \hl{Đúng / Sai} (\textit{Formula})
+    \end{alertblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ============================================================================
+% NHÓM C — LƯỢNG TỪ & DỊCH NGÔN NGỮ TỰ NHIÊN SANG FOL
+% ============================================================================
+
+% ---- Slide 05: Lượng từ phổ quát và tồn tại ----
+\begin{frame}[t]{Lượng từ phổ quát và tồn tại}
+  \vspace{-2pt}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Lượng từ phổ quát ($\forall$)}
+        \footnotesize Tư duy như \textbf{phép hội ($\land$)}:\\[3pt]
+        \centering\small $\forall x\; P(x) \;\approx\; P(A) \land P(B) \land \cdots$
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Lượng từ tồn tại ($\exists$)}
+        \footnotesize Tư duy như \textbf{phép tuyển ($\lor$)}:\\[3pt]
+        \centering\small $\exists x\; P(x) \;\approx\; P(A) \lor P(B) \lor \cdots$
+      \end{block}
+  \end{columns}
+  \vspace{1pt}
+  \uncover<2->{%
+    \begin{exampleblock}{1. Đẩy phủ định (De Morgan lượng từ)}
+      \centering\small
+      $\neg\forall x\; P(x) \;\equiv\; \exists x\; \neg P(x)$
+      \qquad và \qquad
+      $\neg\exists x\; P(x) \;\equiv\; \forall x\; \neg P(x)$
+    \end{exampleblock}%
+  }
+  \vspace{1pt}
+  \uncover<3->{%
+    \begin{alertblock}{2. Thứ tự lượng từ làm đổi hẳn ý nghĩa}
+      \centering\small
+      $\forall x\,\exists y\;\sym{Knows}(x, y) \;\;\mathbin{\hl{\neq}}\;\; \exists y\,\forall x\;\sym{Knows}(x, y)$\\[2pt]
+      \footnotesize \textit{``Ai cũng quen ít nhất 1 người''} $\;\neq\;$ \textit{``Có 1 người nổi tiếng mà ai cũng quen''}
+    \end{alertblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 06: Cái bẫy phép nối khi dịch FOL ----
+\begin{frame}[t]{Cái bẫy phép nối khi dịch FOL}
+  \vspace{6pt}
+  \begin{center}
+    \footnotesize\renewcommand{\arraystretch}{1.38}
+    \newcommand{\trapRowOne}{%
+      \toprule
+      \textbf{Câu tự nhiên} & \textbf{Công thức FOL đúng} & \textbf{Sai lầm cần tránh} \\
+      \midrule
+      \textbf{Mọi} sinh viên biết số học
+        & $\forall x\;\sym{Student}(x) \mathbin{\hl{\to}} \sym{Knows}(x,\,\sym{arithmetic})$
+        & Dùng $\land$ (\textit{ép mọi vật là sinh viên!}) \\
+    }%
+    \newcommand{\trapRowTwo}{%
+      \midrule
+      \textbf{Có} sinh viên biết số học
+        & $\exists x\;\sym{Student}(x) \mathbin{\hl{\land}} \sym{Knows}(x,\,\sym{arithmetic})$
+        & Dùng $\to$ (\textit{đúng tầm thường khi sai tiền đề!}) \\
+    }%
+    \only<1>{\begin{tabular}{@{}p{2.95cm}p{5.85cm}p{4.05cm}@{}}\trapRowOne\bottomrule\end{tabular}}%
+    \only<2->{\begin{tabular}{@{}p{2.95cm}p{5.85cm}p{4.05cm}@{}}\trapRowOne\trapRowTwo\bottomrule\end{tabular}}%
+  \end{center}
+  \vspace{6pt}
+  \uncover<3->{%
+    \begin{exampleblock}{Kiểm chứng trên Griductive (cuối Phần 3)}
+      \begin{itemize}\footnotesize
+        \item \texttt{EXACTLY(0, Neighbors(A3))}:
+          $\;\forall x\;\sym{Neighbors}(x, a_3) \mathbin{\hl{\to}} \neg\sym{Criminal}(x)$
+        \item \texttt{AT\_LEAST(1, Row 2)}:
+          $\;\exists x\;\sym{Row}_2(x) \mathbin{\hl{\land}} \sym{Criminal}(x)$
+      \end{itemize}
+    \end{exampleblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 07: Thực hành dịch sang First-order Logic ----
+\begin{frame}[t]{Thực hành dịch sang First-order Logic}
+  \vspace{2pt}
+  \begin{block}{1. Có một môn học mà mọi sinh viên đều đã học}
+    \centering\small
+    $\exists y\;\sym{Course}(y) \land \bigl[\forall x\;\sym{Student}(x) \to \sym{Takes}(x, y)\bigr]$
+  \end{block}
+  \vspace{3pt}
+  \uncover<2->{%
+    \begin{exampleblock}{2. Mọi số chẵn lớn hơn $2$ là tổng $2$ số nguyên tố (giải dấu \textbf{???})}
+      \centering\footnotesize
+      $\forall x\;\bigl(\sym{EvenInt}(x) \land \sym{Greater}(x, 2)\bigr)
+       \;\to\; \exists y\,\exists z\;\bigl(\sym{Equals}(x, \hl{\sym{Sum}(y, z)}) \land \sym{Prime}(y) \land \sym{Prime}(z)\bigr)$
+    \end{exampleblock}%
+  }
+  \vspace{3pt}
+  \uncover<3->{%
+    \begin{block}{3. Nếu một sinh viên học môn có dạy khái niệm, thì sinh viên biết nó}
+      \centering\footnotesize
+      $\forall x\,\forall y\,\forall z\;\bigl(\sym{Student}(x) \land \sym{Takes}(x, y) \land \sym{Course}(y) \land \sym{Covers}(y, z)\bigr) \;\to\; \sym{Knows}(x, z)$
+    \end{block}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ============================================================================
+% NHÓM D — NGỮ NGHĨA & MÔ HÌNH TRONG FIRST-ORDER LOGIC
+% ============================================================================
+
+% ---- Slide 08: Ngữ nghĩa — Mô hình đồ thị w ----
+\begin{frame}{Ngữ nghĩa: Mô hình đồ thị $w$}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \centering\footnotesize
+      \textbf{Logic mệnh đề}: $w$ ánh xạ ký hiệu $\to \{0, 1\}$.
+      \vspace{5pt}
+
+      \begin{tikzpicture}[
+        scale=0.92, transform shape,
+        obj/.style={circle, draw=ink, fill=white, thick,
+                    minimum size=0.82cm, font=\small, inner sep=0pt},
+        clbl/.style={font=\footnotesize\sffamily\bfseries, text=folconst},
+        plbl/.style={font=\scriptsize\sffamily\bfseries, text=folpred}
+      ]
+        \useasboundingbox (-2.95, -2.55) rectangle (2.95, 1.85);
+        % Khung mô hình w
+        \draw[ink!70, thick, rounded corners=3pt] (-2.75, -2.35) rectangle (2.75, 1.65);
+        \node[fill=white, inner sep=2pt, font=\small\bfseries, text=ink] at (-2.30, 1.65) {$w$};
+
+        % 3 đối tượng
+        \node[obj] (o1) at (-1.05, 0.45) {$o_1$};
+        \node[obj] (o2) at ( 1.05, 0.45) {$o_2$};
+        \node[obj] (o3) at ( 0.00, -1.35) {$o_3$};
+
+        % Hằng số (xanh lá)
+        \node[clbl, left=4pt of o1]  {alice};
+        \node[clbl, above=3pt of o2] {bob};
+        \node[clbl, right=4pt of o2] {robert};
+        \node[clbl, below=3pt of o3] {arithmetic};
+
+        % Vị từ 1 ngôi & 2 ngôi (đỏ)
+        \node[plbl, above=3pt of o1] {Student};
+        \draw[-{Stealth}, ink, thick] (o1) -- node[plbl, left=3pt]{Knows} (o3);
+        \draw[-{Stealth}, ink, thick] (o2) -- node[plbl, right=3pt]{Knows} (o3);
+      \end{tikzpicture}
+
+      \vspace{2pt}
+      \scriptsize\textcolor{mist}{Đỉnh = đối tượng;\; \textcolor{folconst}{xanh} = hằng số;\; \textcolor{folpred}{đỏ} = vị từ.}
+    \column{0.50\textwidth}
+      \vspace{-4pt}
+      \uncover<2->{%
+        \begin{block}{Định nghĩa: Mô hình $w$ trong FOL}
+          \begin{itemize}\footnotesize
+            \item \textbf{Hằng số $\to$ Đối tượng}:\\
+              $w(\sym{alice})=o_1,\;\; w(\sym{arithmetic})=o_3$\\
+              $w(\sym{bob})=o_2,\;\; w(\sym{robert})=o_2$
+            \item \textbf{Vị từ $\to$ Tập bộ (tuples) đối tượng}:\\
+              $w(\sym{Student})=\{o_1\}$\\
+              $w(\sym{Knows})=\bigl\{(o_1,o_3),\;(o_2,o_3)\bigr\}$
+          \end{itemize}
+        \end{block}%
+      }
+      \vspace{0pt}
+      \uncover<3->{%
+        \begin{exampleblock}{Liên hệ Griductive ($3\times 3$)}
+          \footnotesize
+          9 nhân vật là 9 đỉnh $o_1\dots o_9$; $\sym{Criminal}$ là nhãn đỉnh; $\sym{Neighbors}$ là cạnh nối các ô kề nhau.
+        \end{exampleblock}%
+      }
+  \end{columns}
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 09: Hai giả định giới hạn mô hình ----
+\begin{frame}[t]{Hai giả định giới hạn mô hình}
+  \vspace{2pt}
+  \centering\small
+  $\sym{Student}(\sym{john}) \;\land\; \sym{Student}(\sym{bob})$
+  \vspace{4pt}
+
+  \begin{tikzpicture}[
+    scale=0.88, transform shape,
+    obj/.style={circle, draw=ink, fill=white, thick,
+                minimum size=0.68cm, font=\scriptsize, inner sep=0pt},
+    clbl/.style={font=\scriptsize\sffamily\bfseries, text=folconst},
+    plbl/.style={font=\tiny\sffamily\bfseries, text=folpred},
+    wbox/.style={draw=ink!70, thick, rounded corners=3pt}
+  ]
+    \useasboundingbox (-6.75, -1.05) rectangle (6.75, 1.20);
+
+    % --- w1: Hợp lệ (song ánh 1-1) ---
+    \begin{scope}[xshift=-4.45cm]
+      \draw[wbox] (-2.15, -0.95) rectangle (2.15, 1.00);
+      \node[fill=white, inner sep=2pt, font=\footnotesize\bfseries, text=ink] at (-1.70, 1.00) {$w_1$};
+      \node[obj] (a1) at (-0.65, -0.08) {$o_1$};
+      \node[obj] (a2) at ( 0.65, -0.08) {$o_2$};
+      \node[clbl, left=3pt of a1]  {john};
+      \node[clbl, right=3pt of a2] {bob};
+      \node[plbl, above=2pt of a1] {Student};
+      \node[plbl, above=2pt of a2] {Student};
+    \end{scope}
+
+    % --- w2: Trùng bí danh (bị loại bởi Unique Names) ---
+    \begin{scope}[xshift=-0.25cm]
+      \draw[wbox] (-1.75, -0.95) rectangle (1.75, 1.00);
+      \node[fill=white, inner sep=2pt, font=\footnotesize\bfseries, text=ink] at (-1.30, 1.00) {$w_2$};
+      \node[obj] (b1) at (0, -0.08) {$o_1$};
+      \node[clbl, left=5pt of b1]  {john};
+      \node[clbl, right=5pt of b1] {bob};
+      \node[plbl, above=2pt of b1] {Student};
+      \only<2->{%
+        \fill[folerrbg, fill opacity=0.58, rounded corners=3pt] (-1.75, -0.95) rectangle (1.75, 1.00);
+        \draw[folpred, line width=1.6pt, line cap=round] (-1.55, -0.78) -- (1.55, 0.82);
+        \draw[folpred, line width=1.6pt, line cap=round] (-1.55,  0.82) -- (1.55, -0.78);
+      }
+    \end{scope}
+
+    % --- w3: Đối tượng ẩn danh (bị loại bởi Domain Closure) ---
+    \begin{scope}[xshift=4.20cm]
+      \draw[wbox] (-2.40, -0.95) rectangle (2.40, 1.00);
+      \node[fill=white, inner sep=2pt, font=\footnotesize\bfseries, text=ink] at (-1.95, 1.00) {$w_3$};
+      \node[obj] (c1) at (-1.05, -0.08) {$o_1$};
+      \node[obj] (c2) at ( 0.00, -0.08) {$o_2$};
+      \node[obj] (c3) at ( 1.05, -0.08) {$o_3$};
+      \node[clbl, left=3pt of c1]  {john};
+      \node[clbl, right=3pt of c3] {bob};
+      \node[plbl, above=2pt of c1] {Student};
+      \node[plbl, above=2pt of c3] {Student};
+      \only<3->{%
+        \fill[folerrbg, fill opacity=0.58, rounded corners=3pt] (-2.40, -0.95) rectangle (2.40, 1.00);
+        \draw[folpred, line width=1.6pt, line cap=round] (-2.20, -0.78) -- (2.20, 0.82);
+        \draw[folpred, line width=1.6pt, line cap=round] (-2.20,  0.82) -- (2.20, -0.78);
+      }
+    \end{scope}
+  \end{tikzpicture}
+
+  \vspace{2pt}
+  \begin{itemize}\footnotesize
+    \item<2-> \textbf{Unique Names Assumption} (\textit{Tên duy nhất}): Mỗi đối tượng có \textbf{tối đa 1} hằng số $\;\Longrightarrow\;$ \textcolor{folpred}{\textbf{loại $w_2$}}.
+    \item<3-> \textbf{Domain Closure} (\textit{Đóng miền}): Mỗi đối tượng có \textbf{ít nhất 1} hằng số $\;\Longrightarrow\;$ \textcolor{folpred}{\textbf{loại $w_3$}}.
+  \end{itemize}
+  \vspace{2pt}
+  \uncover<3->{%
+    \begin{exampleblock}{Hệ quả: Song ánh 1--1 giữa Cú pháp và Ngữ nghĩa}
+      \centering\small
+      \hl{Ký hiệu hằng số (Constant symbol)} $\;\longleftrightarrow\;$ \hl{Đối tượng (Object)}
+    \end{exampleblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ============================================================================
+% NHÓM E — PROPOSITIONALIZATION & KHÉP VÒNG GRIDUCTIVE
+% ============================================================================
+
+% ---- Slide 10: Propositionalization — Trải phẳng về Logic mệnh đề ----
+\begin{frame}[t]{Propositionalization: Trải phẳng về mệnh đề}
+  \vspace{0pt}
+  \begin{block}{Nguyên lý (Unique Names + Domain Closure trên miền hữu hạn)}
+    \centering\footnotesize
+    First-order Logic là \textbf{cú pháp rút gọn} của Logic mệnh đề:
+    \quad $\forall x \;\longrightarrow\; \hl{\land}$ \quad và \quad $\exists x \;\longrightarrow\; \hl{\lor}$.
+  \end{block}
+  \vspace{1pt}
+  \uncover<2->{%
+    \begin{center}
+      \footnotesize\renewcommand{\arraystretch}{1.28}
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Cơ sở tri thức First-order Logic} & \textbf{Logic mệnh đề (miền $\{\sym{alice},\,\sym{bob}\}$)} \\
+        \midrule
+        $\sym{Student}(\sym{alice}) \land \sym{Student}(\sym{bob})$
+          & $\sym{Student}_{\sym{alice}} \land \sym{Student}_{\sym{bob}}$ \\
+        $\forall x\;\sym{Student}(x) \to \sym{Person}(x)$
+          & $(\sym{Student}_{\sym{alice}} \to \sym{Person}_{\sym{alice}}) \land (\sym{Student}_{\sym{bob}} \to \sym{Person}_{\sym{bob}})$ \\
+        $\exists x\;\sym{Student}(x) \land \sym{Creative}(x)$
+          & $(\sym{Student}_{\sym{alice}} \land \sym{Creative}_{\sym{alice}}) \lor (\sym{Student}_{\sym{bob}} \land \sym{Creative}_{\sym{bob}})$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \vspace{1pt}
+    \begin{exampleblock}{Điểm mạnh cốt lõi}
+      \centering\footnotesize Tái sử dụng \textbf{mọi thuật toán suy diễn mệnh đề} (Model Checking, Modus Ponens, \hl{Resolution / SAT}).
+    \end{exampleblock}%
+  }
+  \slidecite{CS221 — Stanford}
+\end{frame}
+
+% ---- Slide 11: Khép vòng Griductive và Giới hạn của Propositionalization ----
+\begin{frame}[t]{Khép vòng Griductive và Giới hạn}
+  \vspace{0pt}
+  \begin{exampleblock}{Khép vòng Project 2 — Griductive ($3\times 3$): Lời Gus (A3)}
+    \centering\footnotesize
+    $\forall x\;\sym{Neighbors}(x,\,\sym{gus}) \to \neg\sym{Criminal}(x)
+     \;\;\xrightarrow{\text{Propositionalization}}\;\;
+     \neg C_{A2} \land \neg C_{B2} \land \neg C_{B3}$
+    \vspace{4pt}
+
+    \begin{tikzpicture}[
+      scale=0.84, transform shape,
+      every node/.style={font=\scriptsize},
+      pbox/.style={draw=accent, fill=white, rounded corners=3pt,
+                   minimum height=0.78cm, inner xsep=5pt, align=center}
+    ]
+      \node[pbox] (p1) at (0.00, 0) {\textbf{Manh mối}\\tự nhiên};
+      \node[pbox] (p2) at (2.55, 0) {\textbf{Công thức}\\FOL};
+      \node[pbox, fill=accent2!22, draw=accent2!85!black] (p3) at (5.85, 0)
+        {\textbf{Propositionalization}\\+ CNF Encoder};
+      \node[pbox] (p4) at (9.30, 0) {\textbf{Resolution}\\SAT Solver};
+      \node[pbox, fill=folerrbg, draw=folpred, text=folpred] (p5) at (12.35, 0)
+        {\textbf{Franz (C2)}\\= CRIMINAL};
+
+      \draw[-{Stealth}, accent, thick] (p1) -- (p2);
+      \draw[-{Stealth}, accent, thick] (p2) -- (p3);
+      \draw[-{Stealth}, accent, thick] (p3) -- (p4);
+      \draw[-{Stealth}, folpred, thick] (p4) -- (p5);
+    \end{tikzpicture}
+  \end{exampleblock}
+  \vspace{1pt}
+  \uncover<2->{%
+    \begin{alertblock}{Hai giới hạn của Propositionalization}
+      \begin{itemize}\footnotesize
+        \item \textbf{Bùng nổ kích thước}: Miền $N$ đối tượng với $k$ biến ($\forall x_1\dots\forall x_k$) sinh $O(N^k)$ công thức.
+        \item \textbf{Miền vô hạn}: Không dừng khi có \textbf{hàm} sinh vô hạn hạng từ ($\sym{Sum}$) hoặc tập số vô hạn.
+      \end{itemize}
+    \end{alertblock}%
+  }
+  \vspace{2pt}
+  \uncover<3->{%
+    \centering\footnotesize\textbf{Hướng mở rộng}: Suy diễn trực tiếp ở bậc 1 (\hl{First-order Resolution \& Unification}).
+  }
+  \slidecite{Project 2 \& CS221 — Stanford}
 \end{frame}

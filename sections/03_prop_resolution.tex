@@ -379,27 +379,33 @@
 \end{frame}
 
 % ---- Slide 10: Quy trình 3 pha — 6 quy tắc chuyển đổi CNF ----
-\begin{frame}{Quy trình chuyển đổi sang CNF (6 bước)}
-  \vspace{2pt}
+\begin{frame}[t]{Quy trình chuyển đổi sang CNF (6 bước)}
+  \vspace{14pt}
   \begin{center}
     \small\renewcommand{\arraystretch}{1.32}
-    \begin{tabular}{@{}lll@{}}
+    \newcommand{\cnfPhaseOne}{%
       \toprule
       \textbf{Pha} & \textbf{Bước} & \textbf{Quy tắc biến đổi} \\
       \midrule
       \textbf{1. Khử $\leftrightarrow, \to$}
         & 1. Khử tương đương & $f \leftrightarrow g \;\Longrightarrow\; (f \to g) \land (g \to f)$ \\
         & 2. Khử kéo theo & $f \to g \;\Longrightarrow\; \neg f \lor g$ \\
+    }%
+    \newcommand{\cnfPhaseTwo}{%
       \midrule
-      \uncover<2->{\textbf{2. Đẩy $\neg$ vào trong}}
-        & \uncover<2->{3. De Morgan ($\land$)} & \uncover<2->{$\neg(f \land g) \;\Longrightarrow\; \neg f \lor \neg g$} \\
-        & \uncover<2->{4. De Morgan ($\lor$)} & \uncover<2->{$\neg(f \lor g) \;\Longrightarrow\; \neg f \land \neg g$} \\
-        & \uncover<2->{5. Khử phủ định kép} & \uncover<2->{$\neg\neg f \;\Longrightarrow\; f$} \\
+      \textbf{2. Đẩy $\neg$ vào trong}
+        & 3. De Morgan ($\land$) & $\neg(f \land g) \;\Longrightarrow\; \neg f \lor \neg g$ \\
+        & 4. De Morgan ($\lor$) & $\neg(f \lor g) \;\Longrightarrow\; \neg f \land \neg g$ \\
+        & 5. Khử phủ định kép & $\neg\neg f \;\Longrightarrow\; f$ \\
+    }%
+    \newcommand{\cnfPhaseThree}{%
       \midrule
-      \uncover<3->{\hl{3. Đẩy $\land$ ra ngoài}}
-        & \uncover<3->{6. Phân phối $\lor$ qua $\land$} & \uncover<3->{$f \lor (g \land h) \;\Longrightarrow\; (f \lor g) \land (f \lor h)$} \\
-      \bottomrule
-    \end{tabular}
+      \hl{3. Đẩy $\land$ ra ngoài}
+        & 6. Phân phối $\lor$ qua $\land$ & $f \lor (g \land h) \;\Longrightarrow\; (f \lor g) \land (f \lor h)$ \\
+    }%
+    \only<1>{\begin{tabular}{@{}p{3.25cm}p{3.85cm}p{5.55cm}@{}}\cnfPhaseOne\bottomrule\end{tabular}}%
+    \only<2>{\begin{tabular}{@{}p{3.25cm}p{3.85cm}p{5.55cm}@{}}\cnfPhaseOne\cnfPhaseTwo\bottomrule\end{tabular}}%
+    \only<3->{\begin{tabular}{@{}p{3.25cm}p{3.85cm}p{5.55cm}@{}}\cnfPhaseOne\cnfPhaseTwo\cnfPhaseThree\bottomrule\end{tabular}}%
   \end{center}
   \slidecite{CS221 — Stanford}
 \end{frame}
@@ -606,12 +612,12 @@
           \item Cả hai SAT $\to$ \hl{UNKNOWN}
         \end{itemize}
       \end{block}
-      \vspace{2pt}
+      \vspace{-2pt}
       \uncover<2->{%
         \begin{exampleblock}{Trạng thái $\KB_0$}
           \begin{itemize}\footnotesize
-            \item Lật được: \textbf{Gus (A3), Mona (C3) = INNOCENT}.
-            \item Từ lời \textbf{Domicsee (B2)} chỉ có $C_{A2}\lor C_{C2}$ $\Rightarrow$ \textbf{Derek, Franz chưa được đoán!}
+            \item Lật được: \textbf{Gus (A3), Mona (C3)} (\textbf{INNOCENT}).
+            \item \textbf{Domicsee (B2)}: $C_{A2}\lor C_{C2}$ $\Rightarrow$ chưa đoán được \textbf{Derek, Franz}!
           \end{itemize}
         \end{exampleblock}%
       }
