@@ -2,11 +2,223 @@
 % sections/01_review.tex — Phần 1: Review
 % Tài liệu tham chiếu: references/logic2.pdf (trang 3--20)
 % Người phụ trách: [Điền tên]
+% Các dòng "% Lời nói:" là gợi ý thuyết trình, không hiện trên slide.
 % ============================================================================
+
+% --- Lưới 2x2 biểu diễn tập mô hình theo (Rain, Wet) ---
+% Cách dùng: \modelgrid{màu 00}{màu 01}{màu 10}{màu 11}   (chữ số đầu là Rain, sau là Wet)
+\newcommand{\modelgrid}[4]{%
+  \begin{tikzpicture}[x=6.5mm,y=6.5mm,baseline=(current bounding box.center),
+                      every node/.style={font=\scriptsize}]
+    \fill[#1] (0,1) rectangle (1,2);
+    \fill[#2] (1,1) rectangle (2,2);
+    \fill[#3] (0,0) rectangle (1,1);
+    \fill[#4] (1,0) rectangle (2,1);
+    \draw[ink,step=1] (0,0) grid (2,2);
+    \node at (0.5,2.3) {0}; \node at (1.5,2.3) {1};
+    \node at (-0.3,1.5) {0}; \node at (-0.3,0.5) {1};
+    \node at (1,2.85) {Wet};
+    \node[rotate=90] at (-0.85,1) {Rain};
+  \end{tikzpicture}}
 
 \sectionslide{Phần 1}{Review}
 
-\begin{frame}{[Tiêu đề slide — Phần 1]}
-  % TODO: Người phụ trách điền nội dung và thiết kế bố cục tại đây.
-  % Tham khảo các mẫu bố cục trong components/layout_examples.tex
+% Lời nói: Logic là một ngôn ngữ hình thức để nói về thế giới. Muốn định nghĩa
+% một logic, ta luôn phải trả lời đủ ba câu hỏi trên slide.
+\begin{frame}{Ba thành phần của một logic}
+  \begin{columns}[T]
+    \column{0.32\textwidth}
+      \begin{block}{1. Cú pháp}
+        \begin{minipage}[t][3.7cm][t]{\linewidth}\small
+          \textbf{Syntax}: công thức nào là hợp lệ?
+          \[ \text{Rain} \land \text{Wet} \]
+        \end{minipage}
+      \end{block}
+    \column{0.32\textwidth}
+      \begin{block}{2. Ngữ nghĩa}
+        \begin{minipage}[t][3.7cm][t]{\linewidth}\small
+          \textbf{Semantics}: $\Models{f}$ là tập mô hình làm $f$ đúng.
+          \begin{center}
+            \modelgrid{white}{white}{white}{accent2}
+          \end{center}
+        \end{minipage}
+      \end{block}
+    \column{0.32\textwidth}
+      \begin{block}{3. Luật suy diễn}
+        \begin{minipage}[t][3.7cm][t]{\linewidth}\small
+          \textbf{Inference rules}: từ KB suy ra được công thức nào?
+          \[ \infrule{\text{Rain} \land \text{Wet}}{\text{Rain}} \]
+        \end{minipage}
+      \end{block}
+  \end{columns}
+  \vspace{8pt}
+  {\small\color{mist}\textbf{Mô hình (model)}: một phép gán đúng/sai cho mọi ký hiệu mệnh đề,
+  tức một trạng thái có thể có của thế giới.}
+\end{frame}
+
+% Lời nói: Bên trái là thế giới ký hiệu, bên phải là thế giới ý nghĩa.
+% Luật suy diễn chỉ thao tác bên trái, không cần liệt kê mô hình. Điều này quan trọng
+% khi KB lớn, và nhất là ở logic bậc nhất, nơi số mô hình có thể vô hạn.
+\begin{frame}{Cú pháp và ngữ nghĩa}
+  \begin{columns}[c]
+    \column{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}[every node/.style={font=\footnotesize},
+        f/.style={draw=accent,fill=light,rounded corners=2pt,minimum width=20mm,minimum height=6mm}]
+        \node[font=\bfseries\footnotesize] at (0,2.3) {Cú pháp};
+        \node[font=\bfseries\footnotesize] at (4.2,2.3) {Ngữ nghĩa};
+        \node[f] (kb) at (0,1.2) {KB};
+        \node[f,fill=accent2!25] (q) at (0,-1.2) {$f$};
+        \draw[-{Stealth},very thick,accent2] (kb) -- node[left,align=right,text=ink]{luật\\suy diễn} (q);
+        \draw[ink,rounded corners=3pt] (2.5,-2) rectangle (5.9,2);
+        \fill[accent2!25,draw=accent2] (4.2,0) ellipse (1.5 and 1.6);
+        \fill[light,draw=accent] (4.2,0.45) ellipse (0.95 and 0.75);
+        \node at (4.2,0.45) {$\Models{\KB}$};
+        \node at (4.2,-0.9) {$\Models{f}$};
+        \draw[-{Stealth},dashed,accent] (kb.east) -- (3.3,0.65);
+        \draw[-{Stealth},dashed,accent2] (q.east) -- (3.05,-0.95);
+      \end{tikzpicture}
+    \column{0.42\textwidth}
+      \begin{itemize}
+        \item KB là tập công thức được coi là \textbf{đúng}.
+        \item Thêm công thức vào KB làm $\Models{\KB}$ \textbf{thu hẹp}.
+      \end{itemize}
+      \begin{exampleblock}{Ý tưởng chính}
+        \small Luật suy diễn làm việc trực tiếp trên công thức, \textbf{không cần liệt kê mô hình}.
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% Lời nói: Đọc modus ponens là "nếu mọi tiền đề ở trên đã có trong KB thì thêm q vào KB".
+\begin{frame}{Thuật toán suy diễn}
+  \begin{block}{Luật modus ponens}
+    \[ \infrule{p_1,\ \dots,\ p_k,\quad (p_1 \land \dots \land p_k) \to q}{q} \]
+  \end{block}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Lặp lại} đến khi KB không đổi:
+      \begin{enumerate}
+        \item Tìm các công thức trong KB khớp với tiền đề của một luật.
+        \item Thêm kết luận vào KB.
+      \end{enumerate}
+    \column{0.46\textwidth}
+      \textbf{Ví dụ}
+      \[ \infrule{\text{Rain},\quad \text{Rain} \to \text{Wet}}{\text{Wet}} \]
+  \end{columns}
+  \vspace{8pt}
+  $\KB \derives f$: $f$ \textbf{được dẫn xuất} từ KB, tức $f$ được thêm vào KB sau hữu hạn bước.
+\end{frame}
+
+% Lời nói: Hình dung một chiếc ly: các công thức được kéo theo là phần bên trong ly,
+% các công thức dẫn xuất được là nước. Đúng đắn: nước không tràn ra ngoài.
+% Đầy đủ: nước đầy tới miệng ly.
+\begin{frame}{Tính đúng đắn và tính đầy đủ}
+  \begin{center}\small
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      & \textbf{Kéo theo (entailment)} & \textbf{Dẫn xuất (derivation)}\\
+      \midrule
+      Ký hiệu & $\KB \entails f$ & $\KB \derives f$\\
+      Thuộc về & Ngữ nghĩa & Cú pháp\\
+      Nghĩa là & $\Models{\KB} \subseteq \Models{f}$ & Áp dụng luật thì thu được $f$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Đúng đắn (Soundness)}
+        \small $\KB \derives f \ \Rightarrow\ \KB \entails f$\\[3pt]
+        Không suy ra điều sai.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Đầy đủ (Completeness)}
+        \small $\KB \entails f \ \Rightarrow\ \KB \derives f$\\[3pt]
+        Không bỏ sót điều đúng.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% Lời nói: Ô cam đậm là phần giao của hai tiền đề: chỉ còn (Rain=1, Wet=1).
+% Ô đó nằm trong vùng xanh của Wet, nên luật đúng đắn. Lập luận này đúng với ký hiệu bất kỳ.
+\begin{frame}{Ví dụ: modus ponens là đúng đắn}
+  Luật $\infrule{\text{Rain},\quad \text{Rain} \to \text{Wet}}{\text{Wet}}$ có đúng đắn không?
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{ccccc}
+      $\Models{\text{Rain}}$ & $\cap$ & $\Models{\text{Rain} \to \text{Wet}}$ & $\subseteq$\,? & $\Models{\text{Wet}}$\\
+      \modelgrid{white}{white}{accent2!35}{accent2} & &
+      \modelgrid{accent2!35}{accent2!35}{white}{accent2} & &
+      \modelgrid{white}{accent!55}{white}{accent!55}
+    \end{tabular}
+  \end{center}
+  \begin{exampleblock}{Đúng đắn}
+    \small Phần giao chỉ còn ô (Rain $=1$, Wet $=1$), và ô này nằm trong $\Models{\text{Wet}}$.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Đường ướt chưa chắc do mưa, có thể do xe tưới cây. Đây là lỗi suy luận ngược.
+\begin{frame}{Ví dụ: suy luận ngược không đúng đắn}
+  Luật $\infrule{\text{Wet},\quad \text{Rain} \to \text{Wet}}{\text{Rain}}$ có đúng đắn không?
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{ccccc}
+      $\Models{\text{Wet}}$ & $\cap$ & $\Models{\text{Rain} \to \text{Wet}}$ & $\subseteq$\,? & $\Models{\text{Rain}}$\\
+      \modelgrid{white}{accent2}{white}{accent2} & &
+      \modelgrid{accent2!35}{accent2}{white}{accent2} & &
+      \modelgrid{white}{white}{accent!55}{accent!55}
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Không đúng đắn}
+    \small Ô (Rain $=0$, Wet $=1$) thuộc phần giao nhưng nằm ngoài $\Models{\text{Rain}}$:
+    đường ướt chưa chắc do mưa.
+  \end{alertblock}
+\end{frame}
+
+% Lời nói: Về ngữ nghĩa, Rain đúng nên "Rain hoặc Snow" đúng, do đó Wet đúng.
+% Nhưng modus ponens chỉ khớp ký hiệu: nó cần đúng công thức "Rain hoặc Snow" có sẵn trong KB.
+\begin{frame}{Ví dụ: modus ponens không đầy đủ}
+  \[ \KB = \{\text{Rain},\ (\text{Rain} \lor \text{Snow}) \to \text{Wet}\}, \qquad f = \text{Wet} \]
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Ngữ nghĩa: $\KB \entails f$}
+        \small Rain đúng nên $\text{Rain} \lor \text{Snow}$ đúng, do đó Wet đúng.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Cú pháp: $\KB \nderives f$}
+        \small Modus ponens cần có sẵn công thức $\text{Rain} \lor \text{Snow}$,
+        nhưng KB chỉ có Rain.
+      \end{alertblock}
+  \end{columns}
+  \vspace{8pt}
+  \begin{exampleblock}{Kết luận}
+    \small Với logic mệnh đề tổng quát, chỉ dùng modus ponens là \textbf{không đầy đủ}.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Trở lại hình ảnh chiếc ly. Cách 1 là đổi sang ly nhỏ hơn, cách 2 là rót nhiều nước hơn.
+\begin{frame}{Khắc phục tính không đầy đủ}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Cách 1: Giới hạn công thức}
+        \centering\small
+        \begin{tikzpicture}[every node/.style={font=\footnotesize,align=center},
+          b/.style={draw=accent,fill=white,rounded corners=2pt,minimum width=44mm,minimum height=8mm}]
+          \node[b] (a) {Logic mệnh đề};
+          \node[b,below=9mm of a,fill=accent2!25] (c) {Chỉ gồm mệnh đề Horn};
+          \draw[-{Stealth},accent,thick] (a) -- (c);
+        \end{tikzpicture}\\[4pt]
+        Giữ luật modus ponens $\Rightarrow$ \textbf{Phần 2}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Cách 2: Dùng luật mạnh hơn}
+        \centering\small
+        \begin{tikzpicture}[every node/.style={font=\footnotesize,align=center},
+          b/.style={draw=accent,fill=white,rounded corners=2pt,minimum width=44mm,minimum height=8mm}]
+          \node[b] (a) {Modus ponens};
+          \node[b,below=9mm of a,fill=accent2!25] (c) {Phân giải (Resolution)};
+          \draw[-{Stealth},accent,thick] (a) -- (c);
+        \end{tikzpicture}\\[4pt]
+        Giữ mọi công thức $\Rightarrow$ \textbf{Phần 3}
+      \end{block}
+  \end{columns}
 \end{frame}

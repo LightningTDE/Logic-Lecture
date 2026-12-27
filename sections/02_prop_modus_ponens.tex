@@ -2,11 +2,206 @@
 % sections/02_prop_modus_ponens.tex — Phần 2: Propositional Modus Ponens
 % Tài liệu tham chiếu: references/logic2.pdf (trang 21--32)
 % Người phụ trách: [Điền tên]
+% Các dòng "% Lời nói:" là gợi ý thuyết trình, không hiện trên slide.
 % ============================================================================
 
 \sectionslide{Phần 2}{Propositional Modus Ponens}
 
-\begin{frame}{[Tiêu đề slide — Phần 2]}
-  % TODO: Người phụ trách điền nội dung và thiết kế bố cục tại đây.
-  % Tham khảo các mẫu bố cục trong components/layout_examples.tex
+% Lời nói: Đây là một dạng công thức, đừng nhầm với luật suy diễn.
+% Traffic là trường hợp k = 0: không cần điều kiện gì, tức một sự kiện.
+\begin{frame}{Mệnh đề xác định (Definite clause)}
+  \begin{block}{Định nghĩa}
+    Mệnh đề xác định có dạng
+    \[ (p_1 \land \dots \land p_k) \to q \]
+    trong đó $p_1, \dots, p_k, q$ là các ký hiệu mệnh đề.
+  \end{block}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Là mệnh đề xác định}
+      \begin{itemize}
+        \item $(\text{Rain} \land \text{Snow}) \to \text{Traffic}$
+        \item $\text{Traffic}$ \quad {\small\color{mist}(trường hợp $k = 0$)}
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Không phải}
+      \begin{itemize}
+        \item $\lnot\text{Traffic}$
+        \item $(\text{Rain} \land \text{Snow}) \to (\text{Traffic} \lor \text{Peaceful})$
+      \end{itemize}
+  \end{columns}
+  \vspace{8pt}
+  {\small\color{mist}Trực giác: nếu $p_1, \dots, p_k$ cùng đúng thì $q$ đúng.}
+\end{frame}
+
+% Lời nói: Mệnh đề đích trông lạ nhưng chỉ là phủ định của một phép hội:
+% "không thể vừa kẹt xe vừa có tai nạn".
+\begin{frame}{Mệnh đề Horn (Horn clause)}
+  \begin{block}{Định nghĩa}
+    Mệnh đề Horn là một trong hai dạng:
+    \begin{itemize}
+      \item \textbf{Mệnh đề xác định}: $(p_1 \land \dots \land p_k) \to q$
+      \item \textbf{Mệnh đề đích (goal clause)}: $(p_1 \land \dots \land p_k) \to \text{false}$
+    \end{itemize}
+  \end{block}
+  \textbf{Ví dụ mệnh đề đích}
+  \[ (\text{Traffic} \land \text{Accident}) \to \text{false}
+     \quad\equiv\quad \lnot(\text{Traffic} \land \text{Accident}) \]
+  \begin{exampleblock}{Ý tưởng chính}
+    \small Vế phải có \textbf{nhiều nhất một} ký hiệu, nên không có phép ``hoặc'' ở kết luận.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Có thể hỏi cả lớp trước khi giải thích từng dòng. Dòng cuối nối lại ví dụ
+% không đầy đủ ở Phần 1: tách ra hai mệnh đề Horn thì modus ponens suy ra được Wet.
+\begin{frame}{Ví dụ: có phải mệnh đề Horn không?}
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}lcl@{}}
+      \toprule
+      \textbf{Công thức} & \textbf{Horn?} & \textbf{Lý do}\\
+      \midrule
+      $(\text{Rain} \land \text{Snow}) \to \text{Traffic}$ & Có & Mệnh đề xác định\\
+      $\lnot\text{Traffic}$ & Có & Mệnh đề đích: $\text{Traffic} \to \text{false}$\\
+      $\text{Rain} \to (\text{Traffic} \lor \text{Peaceful})$ & Không & Kết luận có phép ``hoặc''\\
+      $(\text{Rain} \lor \text{Snow}) \to \text{Wet}$ & Không & Điều kiện có phép ``hoặc''\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{exampleblock}{Nhận xét}
+    \small Công thức cuối \textbf{tách được} thành hai mệnh đề Horn:
+    $\text{Rain} \to \text{Wet}$ và $\text{Snow} \to \text{Wet}$.
+    Khi đó, từ Rain, modus ponens suy ra được Wet.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Vẫn là luật ở phần Review, nhưng từ đây ta chỉ áp dụng nó trên mệnh đề Horn.
+\begin{frame}{Luật modus ponens}
+  \begin{block}{Luật suy diễn}
+    \[ \infrule{p_1,\ \dots,\ p_k,\quad (p_1 \land \dots \land p_k) \to q}{q} \]
+  \end{block}
+  \textbf{Ví dụ với $k = 2$}
+  \[ \infrule{\text{Wet},\quad \text{Weekday},\quad (\text{Wet} \land \text{Weekday}) \to \text{Traffic}}{\text{Traffic}} \]
+  \begin{itemize}
+    \item Phải có \textbf{đủ cả $k$} tiền đề thì mới được kết luận $q$.
+    \item Mỗi lần áp dụng thêm \textbf{một ký hiệu} vào KB.
+  \end{itemize}
+\end{frame}
+
+% Lời nói: Kéo theo là điều ta quan tâm, dẫn xuất là điều máy làm được.
+% Định lý nói hai điều này trùng nhau. Nếu bị hỏi về KB mâu thuẫn: khi đó mọi công thức
+% đều được kéo theo, còn modus ponens dẫn ra false để báo mâu thuẫn.
+\begin{frame}{Tính đầy đủ trên mệnh đề Horn}
+  \begin{block}{Định lý}
+    Giả sử KB chỉ gồm các \textbf{mệnh đề Horn} và không mâu thuẫn,
+    $p$ là một \textbf{ký hiệu mệnh đề} với $\KB \entails p$.
+    Khi đó áp dụng modus ponens sẽ dẫn xuất được $p$.
+  \end{block}
+  \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\small,align=center},
+      b/.style={draw=accent,fill=light,rounded corners=2pt,minimum width=36mm,minimum height=11mm}]
+      \node[b] (e) {$\KB \entails p$\\[-1pt]{\scriptsize kéo theo}};
+      \node[b,right=34mm of e,fill=accent2!25] (d) {$\KB \derives p$\\[-1pt]{\scriptsize dẫn xuất}};
+      \draw[-{Stealth},accent,thick] ([yshift=2mm]e.east) -- node[above]{đầy đủ} ([yshift=2mm]d.west);
+      \draw[-{Stealth},accent2,thick] ([yshift=-2mm]d.west) -- node[below]{đúng đắn} ([yshift=-2mm]e.east);
+    \end{tikzpicture}
+  \end{center}
+  \begin{exampleblock}{Ý nghĩa}
+    \small Muốn biết $p$ có được kéo theo hay không, chỉ cần chạy modus ponens.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Slide này bổ sung ngoài tài liệu gốc, có thể bỏ qua nếu thiếu thời gian.
+% Chứng minh phản đảo: không dẫn xuất được p thì p không được kéo theo.
+\begin{frame}{Vì sao định lý đúng?}
+  Chứng minh phản đảo: nếu $\KB \nderives p$ thì $\KB \not\entails p$.
+  \begin{enumerate}
+    \item Chạy modus ponens đến khi KB không đổi.
+    \item Xét mô hình $w$: ký hiệu \textbf{dẫn xuất được} nhận giá trị 1, còn lại nhận 0.
+    \item $w$ thỏa mọi công thức trong KB:
+      \begin{itemize}
+        \item $(p_1 \land \dots \land p_k) \to q$: nếu mọi $p_i$ bằng 1 thì $q$ đã được dẫn xuất, nên $q = 1$.
+        \item $(p_1 \land \dots \land p_k) \to \text{false}$: các $p_i$ không thể cùng bằng 1,
+              vì KB không mâu thuẫn.
+      \end{itemize}
+    \item Vì $p$ không dẫn xuất được nên $p = 0$ trong $w$.
+  \end{enumerate}
+  \begin{exampleblock}{Kết luận}
+    \small Có mô hình thỏa KB mà $p$ sai, do đó $\KB \not\entails p$.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Hỏi cả lớp: có suy ra được Accident không? Không, vì KB không có Careless.
+% Do tính đầy đủ, ta kết luận luôn là KB không kéo theo Accident.
+\begin{frame}{Ví dụ: áp dụng modus ponens}
+  \begin{columns}[T]
+    \column{0.42\textwidth}
+      \begin{block}{Cơ sở tri thức (KB)}
+        \small
+        Rain\\
+        Weekday\\
+        $\text{Rain} \to \text{Wet}$\\
+        $(\text{Wet} \land \text{Weekday}) \to \text{Traffic}$\\
+        $(\text{Traffic} \land \text{Careless}) \to \text{Accident}$
+      \end{block}
+    \column{0.54\textwidth}
+      \textbf{Câu hỏi:} $\KB \entails \text{Traffic}$?\\[8pt]
+      \textbf{Bước 1}
+      \[ \infrule{\text{Rain},\quad \text{Rain} \to \text{Wet}}{\text{Wet}} \]
+      \textbf{Bước 2}
+      \[ \infrule{\text{Wet},\ \text{Weekday},\ (\text{Wet} \land \text{Weekday}) \to \text{Traffic}}{\text{Traffic}} \]
+  \end{columns}
+  \vspace{6pt}
+  \begin{exampleblock}{Kết quả}
+    \small KB kéo theo Traffic. KB \textbf{không} kéo theo Accident, vì không dẫn xuất được Careless.
+  \end{exampleblock}
+\end{frame}
+
+% Lời nói: Đọc cây từ dưới lên. Nếu một ký hiệu là tiền đề của hai luật khác nhau
+% thì nó có hai nút cha, khi đó cây trở thành đồ thị có hướng không chu trình (DAG).
+\begin{frame}{Cây dẫn xuất của Traffic}
+  \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\footnotesize},
+      k/.style={draw=accent,fill=light,rounded corners=2pt,minimum height=7mm,inner xsep=6pt},
+      n/.style={k,draw=accent2,fill=accent2!25}]
+      \node[n] (t)  at (0,0)      {Traffic};
+      \node[n] (w)  at (-4,-1.6)  {Wet};
+      \node[k] (d)  at (-0.6,-1.6){Weekday};
+      \node[k] (r2) at (3.6,-1.6) {$(\text{Wet} \land \text{Weekday}) \to \text{Traffic}$};
+      \node[k] (r)  at (-5.2,-3.2){Rain};
+      \node[k] (r1) at (-2.6,-3.2){$\text{Rain} \to \text{Wet}$};
+      \foreach \a/\c in {w/t,d/t,r2/t,r/w,r1/w}{\draw[-{Stealth},accent,thick] (\a) -- (\c);}
+    \end{tikzpicture}
+  \end{center}
+  \vspace{4pt}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Nút lá}
+        \small Công thức có sẵn trong KB.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Nút trong}
+        \small Công thức do modus ponens tạo ra từ các nút con.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% Lời nói: Chuyển sang phần 3: muốn dùng mọi công thức mệnh đề thì cần luật phân giải.
+\begin{frame}{Tổng kết Phần 2}
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}llc@{}}
+      \toprule
+      \textbf{Công thức cho phép} & \textbf{Luật suy diễn} & \textbf{Đầy đủ?}\\
+      \midrule
+      Logic mệnh đề & Modus ponens & Không\\
+      Logic mệnh đề (chỉ mệnh đề Horn) & Modus ponens & Có\\
+      Logic mệnh đề & Phân giải (Resolution) & Phần 3\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Vấn đề còn lại}
+    \small Mệnh đề Horn không biểu diễn được kết luận có phép ``hoặc'', ví dụ
+    $\text{Rain} \to (\text{Traffic} \lor \text{Peaceful})$.
+    Làm sao suy diễn đầy đủ trên \textbf{mọi} công thức mệnh đề?
+  \end{alertblock}
 \end{frame}
