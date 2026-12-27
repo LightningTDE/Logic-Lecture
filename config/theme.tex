@@ -11,6 +11,7 @@
 
 % --- Màu thành phần Beamer ---
 \usecolortheme{default}
+\usefonttheme{professionalfonts}
 \setbeamercolor{normal text}{fg=ink}
 \setbeamercolor{frametitle}{fg=white,bg=ink}
 \setbeamercolor{structure}{fg=accent}
@@ -32,12 +33,16 @@
 \setbeamerfont{frametitle}{series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
 
+\setbeamercolor{frametitle rule}{bg=accent2}
+
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=0.6cm]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.4ex,dp=1.3ex,leftskip=0.6cm,rightskip=0.6cm]{frametitle}%
     \usebeamerfont{frametitle}\insertframetitle%
   \end{beamercolorbox}%
-  {\color{accent2}\rule{\paperwidth}{2pt}}}
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=0pt]{frametitle rule}%
+  \end{beamercolorbox}}
 
 \setbeamertemplate{itemize item}{\small\raise0.5pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
 

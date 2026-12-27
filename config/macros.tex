@@ -22,8 +22,23 @@
 \newcommand{\infrule}[2]{\dfrac{#1}{#2}}
 
 % --- Ký hiệu Logic viết tắt (tùy chọn cho người soạn) ---
-\newcommand{\KB}{\mathrm{KB}}
+\newif\ifhlmath
+\newcommand{\KB}{\text{\upshape\sffamily KB}}
 \newcommand{\Models}[1]{\mathcal{M}(#1)}
 \newcommand{\entails}{\models}
 \newcommand{\derives}{\vdash}
 \newcommand{\nderives}{\nvdash}
+\newcommand{\sym}[1]{\ifhlmath\text{\upshape\sffamily\bfseries #1}\else\text{\upshape\sffamily #1}\fi}
+
+% --- Nhấn mạnh tương phản cao & trích dẫn nhất quán trên slide ---
+\newcommand{\hl}[1]{%
+  \ifmmode
+    {\hlmathtrue\color{accent2!78!black}\boldsymbol{#1}}%
+  \else
+    \textcolor{accent2!78!black}{\textbf{#1}}%
+  \fi}
+\newcommand{\slidecite}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,font=\scriptsize,text=mist]
+      at ([xshift=-0.5cm,yshift=0.52cm]current page.south east) {Nguồn: #1};
+  \end{tikzpicture}}

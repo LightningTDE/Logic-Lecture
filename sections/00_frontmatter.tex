@@ -4,19 +4,19 @@
 
 % ---- Slide bìa (Title slide) ----
 {\setbeamertemplate{footline}{}
-\begin{frame}
+\begin{frame}[t]
   \begin{tikzpicture}[remember picture,overlay]
     \fill[ink] (current page.north west) rectangle ([yshift=-2.2cm]current page.north east);
     \fill[accent2] ([yshift=-2.2cm]current page.north west)
           rectangle ([yshift=-2.32cm]current page.north east);
   \end{tikzpicture}
-  \vspace{1.4cm}
-  {\color{ink}\Large\bfseries \inserttitle}\\[4pt]
-  {\color{accent}\normalsize \insertsubtitle}\\[16pt]
-  {\bfseries \insertauthor}\\[2pt]
-  {\color{mist}\small \insertinstitute}\\[10pt]
-  {\color{mist}\small \insertdate}\\[8pt]
-  {\color{mist}\footnotesize \lectureextra}
+
+  \vspace*{2.1cm}
+  {\color{ink}\Huge\bfseries \inserttitle}\\[8pt]
+  {\color{accent}\large \insertsubtitle}\\[20pt]
+  {\bfseries \insertauthor}\\[4pt]
+  {\bfseries \insertinstitute}\\[14pt]
+  {\color{mist}\small \insertdate}
 \end{frame}}
 
 % ---- Slide mục lục (Outline) ----
@@ -24,7 +24,7 @@
   \begin{columns}[T]
     \column{0.5\textwidth}
       \begin{enumerate}
-        \item Review (Ôn tập)
+        \item Review
         \item Propositional Modus Ponens
       \end{enumerate}
     \column{0.5\textwidth}
